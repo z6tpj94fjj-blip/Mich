@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Michelle</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+      background-color: transparent;
+      overscroll-behavior: none;
+      overflow-x: hidden;
+    }
+
+    /* Capa 1: Efecto moderno de ondas fluidas (Mesh Gradient) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #ffedf3;
+      background-image:
+        radial-gradient(ellipse at 20% 30%, #f8bbd0 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, #f48fb1 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, #fce4ec 0%, transparent 70%),
+        radial-gradient(ellipse at 90% 20%, #f8bbd0 0%, transparent 55%);
+      background-size: 200% 200%;
+      filter: blur(25px);
+      animation: ondasModernas 15s ease-in-out infinite alternate;
+    }
+
+    /* Estilos para los elementos que caen */
+    .falling-element {
+      position: fixed;
+      top: -10%;
+      z-index: -1;
+      pointer-events: none;
+      animation: fall linear forwards;
+      font-size: 24px;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes ondasModernas {
+      0% { background-position: 0% 0%, 100% 100%, 50% 50%, 100% 0%; }
+      50% { background-position: 100% 50%, 0% 0%, 50% 100%, 0% 100%; }
+      100% { background-position: 0% 100%, 100% 0%, 0% 50%, 100% 100%; }
+    }
+
+    .screen {
+      display: none;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .password-screen {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 360px;
+      padding: 25px;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 28px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .glass-card h2 {
+      color: #530821;
+      margin-top: 0;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    #notepadScreen {
+      min-height: 100vh;
+      padding: 30px 15px;
+      box-sizing: border-box;
+      align-items: center;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 65px);
+      gap: 12px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .key {
+      background-color: #530821;
+      border: none;
+      border-radius: 12px;
+      font-size: 22px;
+      padding: 14px;
+      cursor: pointer;
+      color: #ffeded;
+      transition: background 0.2s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .key:hover {
+      background-color: #bd5e7d;
+    }
+
+    .key:active {
+      transform: scale(0.92);
+    }
+
+    .input-display {
+      font-size: 26px;
+      margin-top: 15px;
+      letter-spacing: 6px;
+      color: #530821;
+      font-weight: bold;
+      height: 35px;
+    }
+
+    .notepad {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+      padding: 25px 20px;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(25px) saturate(180%);
+      -webkit-backdrop-filter: blur(25px) saturate(180%);
+      border: 1px solid rgba(255, 227, 253, 0.648);
+      border-radius: 28px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      text-align: left;
+      line-height: 1.3;
+      position: relative;
+      overflow: hidden;
+      color: #000000;
+    }
+
+    .notepad::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    #notepadScreen.active .notepad {
+      animation: aparicionSuave 1.5s ease-out forwards;
+    }
+
+    @keyframes aparicionSuave {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .notepad h3, .notepad h4 {
+      font-size: 14.5px; 
+      text-align: right;
+      color: #000000;
+      margin-top: 0;
+      margin-bottom: 5px;
+      font-weight: 550;
+    }
+
+    .notepad h4 { font-size: 13px; }
+
+    .notepad h5 {
+      font-size: 13px; 
+      text-align: right;
+      color: #53082151;
+      margin-top: 0;
+      margin-bottom: 5px;
+      font-weight: 200;
+    }
+
+    .notepad h6 {
+      font-size: 20px; 
+      color: #530821;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .notepad p {
+      text-align: justify;
+      -webkit-hyphens: auto;
+      -ms-hyphens: auto;
+      hyphens: auto;
+      font-size: 15px;
+      margin: 14px 4px;
+      word-wrap: break-word;
+      color: #000000;
+      font-family: Arial, sans-serif;
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="passwordScreen" class="screen password-screen active">
+    <div class="glass-card">
+      <h2>A ver preciosa, adivina 🫢</h2>
+      <div class="input-display" id="inputDisplay">******</div>
+
+      <div class="keypad">
+        <button class="key" onclick="enterDigit('1')">1</button>
+        <button class="key" onclick="enterDigit('2')">2</button>
+        <button class="key" onclick="enterDigit('3')">3</button>
+        <button class="key" onclick="enterDigit('4')">4</button>
+        <button class="key" onclick="enterDigit('5')">5</button>
+        <button class="key" onclick="enterDigit('6')">6</button>
+        <button class="key" onclick="enterDigit('7')">7</button>
+        <button class="key" onclick="enterDigit('8')">8</button>
+        <button class="key" onclick="enterDigit('9')">9</button>
+        <div></div>
+        <button class="key" onclick="enterDigit('0')">0</button>
+        <button class="key" onclick="deleteDigit()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notepadScreen" class="screen">
+    <div class="notepad">
+      <h3>06 de Junio del 2026</h3>
+      <h4>Sábado 12:00 a.m.</h4>
+      <h5>___________________________________________ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</h5>
+      <h6>Mi Querida Michelle 💐</h6>
+      <p>Ayyy mi niña, feliz cumpleañosss, mi amor, estoy muy feliz porque hoy es un día muy, muy especial porque hoy es el día en el que nació la niña más preciosa, chula, tierna, única y mamacita que ha existido en todos los malditos universos existidos e inexistentes, el sueño de todos los hombres y hasta de alguna que otra mujer. 🫢 Siempre estoy pensando en ti y en todo lo que hemos pasado juntos desde el día que llegaste a mi vida, desde el día que llegaste a alegrar mi vida, desde aquel hermoso día que viniste a iluminar el lugar donde estaba completamente a oscuras, todavía no puedo entender cómo pudiste elegirme a mí entre tantos hombres mejores, más guapos, más detallistas, más rogones, menos orgullosos, entre miles de cosas más; eres lo mejor que me ha pasado desde que nací en esta vida y quiero que jamás te olvides de lo especial que eres, nadie es mejor que tú, nadie, nadie.</p>
+      <p>Michelle, amor mío, admiro muchísimo esa forma tan única de ser, tienes una forma de tratarme que te diferencia de todos y todas, desde el principio noté eso y fue lo que me encantó de ti, eras y eres tan coqueta, tan ocurrente, siempre me sorprendes con todo lo que haces para hacerme reír, para sacarme una sonrisa chiveada, me gustas mucho, muchísimo; eres una niña muy fuerte, admiro lo mucho que has soportado, lo tanto que has llegado a pasar, lo feo que la has pasado, me sorprende y me entristece la cantidad de personas malas que han estado en tu vida, lo triste que ha sido tener que soportar malos tratos de personas que has llegado a apreciar en algún momento; muchas veces cargas cosas encima que solamente tú sabes y tal vez esas cosas han forjado ese carácter tan fuerte y único que tienes, eres amable, educada, tierna y tienes una manera muy diferente de sentir amor, de ser amorosa, de dar amor y cariño, siempre te enojas porque eres bien bipolar y eso me encanta.</p>
+      <p>Aún recuerdo cuando tuvimos el primer contacto, no parece que ya pasaron casi 2 años, bb 😳, me encantas muchisisisisimo, un muchote, qué bonito fue ese día que me hablaste y me hiciste esa pregunta con un plan detrás, me acuerdo la primera vez que jugamos juntos, que fuiste y hasta te fijaste en mi skin porque tenía una foto de mis ojos y con gorro JAJAJAJAA, me pusiste a hacer tricks contigo y yo de 🫢 jajakakajajaj, ay, qué bonito, amorcito, en ese entonces eras un pan de Dios y no sabía lo diablita que eras jdwkqkwkwj muejejejej, quién diría que ahora jugamos juntos cada que tienes ganas de jugar; qué bonito que siempre me invitas a jugar todo porque ya estás acostumbrada a jugar conmigo y no quieres estar solita, quiero estar contigo siempre, siempre, no importa cuántas veces nos enojemos porque somos malos siendo equipo, es que venimos de mundos diferentes 😉 jajajajajajsjs; me gusta mucho la relación que tenemos porque siempre nos perdonamos y siempre volvemos a nosotros, me gusta lo mucho que me quieres, lo mucho que hemos aprendido, lo mucho que hemos cambiado y lo mucho que queremos seguir juntos; recuerdas esa vez que no parábamos de reír por el chiste de que, según yo, había agarrado a mordidas a mi tata y a toda mi familia? JAJAJAJAJAJAJAJAJA te amooooooo.</p>
+      <p>Bb preciosa, también quiero agradecerte algo que tal vez no te he dicho; yo sé que estos últimos meses no fueron fáciles para nosotros porque mi último semestre de la universidad consumió muchísimo mi tiempo y mis energías, sé que hubo muchos días en los que te sentiste sola, días en los que sentiste que no te estaba dando el tiempo que merecías y días en los que sentías que ya no te amaba 🥹, sé que hubo momentos difíciles y entiendo por qué te sentiste así, a pesar de todo eso tú no me dejaste, no te fuiste, te mantuviste fuerte e incluso me comprendiste y me diste tiempo para poder acabar la última etapa de tiempos actuales que eran difíciles para nuestra relación, gracias a eso salí bien y no reprobé ninguna, te dedico mis logros a ti y nada más que a ti porque tú siempre estuviste ahí para darme fuerzas, subirme los ánimos y acompañarme, te amo, Michelle.</p>
+      <p>Hoy quiero recordarte algo muy importante, yo nunca dejé de amarte, ni un solo día; nunca dejaste de ser mi persona favorita, esa personita que mi corazón ama con todas sus fuerzas, nunca dejé de pensar en ti; lo que estaba pasando era que estaba luchando por terminar una etapa muy pesada que podría beneficiarnos a futuro cuando viviéramos juntos, pero mi amor por ti nunca cambió, te amo y te amaré siempre, siempre, hasta que muera e incluso en mis próximas vidas, mua mua mía 😘 te amoooo, princesa, mi corazoncito de guayaba.</p>
+      <p>Y por eso estoy tan feliz hoy; porque siento que por fin estamos dejando atrás esos tiempos difíciles, bais bais a esa etapa que tantas veces nos quitó tiempo juntos y ahora quiero que empecemos una nueva etapa 💗; una etapa donde pueda estar más presente para ti, donde podamos hacer más planes, hablar más, reír más y seguir construyendo todo lo que soñamos juntos, porque la verdad yo sí pienso cumplir todas esas promesas que siempre hemos planeado incluso antes de conocernos, yo sí quiero ver a una mini Mich en mis brazos, verla y decir: "Ayyy, es igual de hermosa que su madre, las amo"; quiero eso, bb, quiero que tengamos una familia juntos, me encantas y me encantarás siempre, siempre, siempre, te amo un muchote, mi cielo hermoso, preciosa, mi chula jalisciense, mis ojitos tapatíos. 🫢</p>
+      <p>Michelle Luna, quiero conocerte, quiero abrazarte, besarte, invitarte a cenar, llevarte a pasear mientras te agarro esa manita tan delicada y chula que tienes, quiero salir contigo siempre, quiero que cumplamos todo, todo eso que siempre nos hemos dicho, te lo juro por mi vida que iré a conocerte cuando tengamos la oportunidad, te lo prometo por mi vida, mi niña chiquita, hermosa, chipilona y enojona 😝, bésameeee, bésameeee y muérdeme, te quiero ahorcar, bby.</p>
+      <p>Así que hoy no quiero que pienses en nada malo, hoy quiero que estés contenta y celebres que existes, que estás aquí, que sigues acompañando a tu familia y sigues aquí para estar conmigo, que tengo la enorme suerte de poder llamarte mi niña preciosa, gracias por cada sonrisa, cada desvelo, cada conversación y cada momento que me has regalado; espero que este nuevo año de vida te traiga muchísima felicidad, porque nadie se la merece más que tú, bb, felizzzzz cumpleaños, mi amor 🥳🎉🎊, te amo más que ayer, pero hoy no te amo tanto como mañana; me encanta tu voz y esa carita que por fin pude conocer, te amo, hermosa chula de mi vida, te adoro mucho, muchototote, me encantas. ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</p>
+      <p>Con todo mi amor,<br>Tu sonorense precioso. ♡</p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const correctPassword = '231125';
+    let input = '';
+    
+    // Función para crear lluvia masiva
+    function createFallingElement() {
+      const elements = ['❤️', '💖', '💕', '😍', '💐', '🥰', '😘', '😻','🥵','🫦','😋'];
+      // Creamos 2 elementos de golpe
+      for (let i = 0; i < 2; i++) {
+        const el = document.createElement('div');
+        el.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+        el.className = 'falling-element';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = Math.random() * 4 + 6 + 's';
+        document.body.appendChild(el);
+      }
+    }
+
+    function enterDigit(digit) { if (input.length < 6) { input += digit; } updateDisplay(); if (input.length === 6) checkPassword(); }
+    function deleteDigit() { input = input.slice(0, -1); updateDisplay(); }
+    function updateDisplay() { const display = document.getElementById('inputDisplay'); display.textContent = input.padEnd(6, '*'); }
+    function checkPassword() {
+        if (input === correctPassword) {
+          document.getElementById('passwordScreen').classList.remove('active');
+          document.getElementById('notepadScreen').classList.add('active');
+          // Lluvia frecuente (cada 50ms)
+          setInterval(createFallingElement, 50); 
+          const music = document.getElementById('bgMusic'); music.volume = 0.6;
+          music.play().catch(e => console.log('Música lista'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          alert('Uyno bb, intenta otra vez jejej'); input = ''; updateDisplay();
+        }
+    }
+  </script>
+</body>
+</html>
